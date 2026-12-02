@@ -77,8 +77,8 @@ function crearModalPerfil() {
     div.innerHTML = `
         <div class="perfil-modal-caja">
             <div class="perfil-modal-barra">
-                <span class="perfil-modal-titulo" style="font-family: 'Chunko', sans-serif; font-size: calc(1.35rem + 6px); letter-spacing: 3px;">AJUSTES DE PERFIL · GIA</span>
-                <button type="button" class="perfil-modal-cerrar" id="btnCerrarPerfil" aria-label="Cerrar perfil" style="font-family: 'Chunko', sans-serif; letter-spacing: 3px;">✕</button>
+                <span class="perfil-modal-titulo">AJUSTES DE PERFIL · GIA</span>
+                <button type="button" class="perfil-modal-cerrar" id="btnCerrarPerfil" aria-label="Cerrar perfil">✕</button>
             </div>
             <div class="perfil-modal-cuerpo">
                 <div class="perfil-modal-menu" id="perfilMenuTabs"></div>
@@ -97,7 +97,7 @@ function pintarModalPerfil() {
     const item = datosPerfil[tabActual];
 
     menu.innerHTML = datosPerfil.map((d, i) => `
-        <button type="button" class="perfil-tab-btn ${i === tabActual ? "activo" : ""}" data-i="${i}" style="font-family: 'Teko', sans-serif; font-size: 24px;">
+        <button type="button" class="perfil-tab-btn ${i === tabActual ? "activo" : ""}" data-i="${i}">
             <span>${d.icono}</span>
             <span>${d.tab}</span>
         </button>
@@ -105,7 +105,7 @@ function pintarModalPerfil() {
 
     const filasHtml = item.filas
         ? `<div class="perfil-filas">${item.filas.map(([k, v]) => `
-            <div class="perfil-fila" style="font-family: 'Teko', sans-serif; font-size: 22px;">
+            <div class="perfil-fila">
                 <span class="perfil-clave">${k}</span>
                 <span class="perfil-valor">${v}</span>
             </div>
@@ -113,35 +113,35 @@ function pintarModalPerfil() {
         : "";
 
     const gruposPuntosHtml = item.gruposPuntos
-        ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 8px;">${item.gruposPuntos.map(grupo => `
-            <div style="background: rgba(16, 5, 44, 0.48); border: 1px solid rgba(202, 197, 229, 0.22); border-radius: 12px; padding: 12px 14px;">
-                <div style="font-family: 'Teko', sans-serif; color: #F2E0A4; font-size: 23px; line-height: 1.1; margin-bottom: 6px;">${grupo.encabezado}</div>
-                <ul style="list-style: disc; padding-left: 20px; margin: 0; display: flex; flex-direction: column; gap: 4px; font-family: 'Teko', sans-serif; font-size: 22px; line-height: 1.18;">
-                    ${grupo.puntos.map(pt => `<li style="font-family: 'Teko', sans-serif; font-size: 22px; line-height: 1.18;">${pt}</li>`).join("")}
+        ? `<div class="perfil-grupos-puntos">${item.gruposPuntos.map(grupo => `
+            <div class="perfil-grupo-card">
+                <div class="perfil-grupo-titulo">${grupo.encabezado}</div>
+                <ul class="perfil-grupo-lista">
+                    ${grupo.puntos.map(pt => `<li>${pt}</li>`).join("")}
                 </ul>
             </div>
         `).join("")}</div>`
         : "";
 
     const bioHtml = item.bio
-        ? `<p class="perfil-bio" style="font-family: 'Teko', sans-serif; font-size: 24px; white-space: pre-line; margin-top: 12px; line-height: 1.22; background: rgba(16, 5, 44, 0.45); border: 1px solid rgba(202, 197, 229, 0.18); border-radius: 12px; padding: 12px 14px;">${item.bio}</p>`
+        ? `<p class="perfil-bio">${item.bio}</p>`
         : "";
 
-    const notaHtml = `<div class="perfil-nota" style="font-family: 'Teko', sans-serif; font-size: 22px; line-height: 1.18;">${item.nota}</div>`;
+    const notaHtml = `<div class="perfil-nota">${item.nota}</div>`;
 
     if (item.esIdentidad) {
         panel.innerHTML = `
-            <div class="perfil-grid-superior" style="display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: center;">
-                <div class="perfil-col-izq" style="min-width: 0;">
+            <div class="perfil-grid-superior">
+                <div class="perfil-col-izq">
                     <div>
-                        <div class="perfil-conoce" style="font-family: 'Teko', sans-serif; font-size: 22px;">CONOCE A</div>
-                        <img src="${item.logo}" alt="GIA" class="perfil-logo-img" onerror="this.outerHTML='<h2 class=perfil-subtitulo style=\\'font-family: \\'Chunko\\', sans-serif; letter-spacing: 3px;\\'>GIA / GY ARTS</h2>'">
+                        <div class="perfil-conoce">CONOCE A</div>
+                        <img src="${item.logo}" alt="GIA" class="perfil-logo-img" onerror="this.outerHTML='<h2 class=perfil-subtitulo>GIA / GY ARTS</h2>'">
                     </div>
                     ${filasHtml}
                 </div>
-                <div class="perfil-foto-box" style="width: 100%; height: 290px; overflow: hidden;">
-                    <img src="${item.foto}" alt="Foto perfil" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                    <span class="perfil-foto-texto" style="font-family: 'Chunko', sans-serif; letter-spacing: 3px;">FOTO<br>PERFIL</span>
+                <div class="perfil-foto-box">
+                    <img src="${item.foto}" alt="Foto perfil" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                    <span class="perfil-foto-texto">FOTO<br>PERFIL</span>
                 </div>
             </div>
             ${gruposPuntosHtml}
@@ -150,7 +150,7 @@ function pintarModalPerfil() {
         `;
     } else {
         panel.innerHTML = `
-            <h2 class="perfil-subtitulo" style="font-family: 'Chunko', sans-serif; letter-spacing: 3px;">${item.titulo}</h2>
+            <h2 class="perfil-subtitulo">${item.titulo}</h2>
             ${filasHtml}
             ${gruposPuntosHtml}
             ${bioHtml}
