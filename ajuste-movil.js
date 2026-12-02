@@ -1,46 +1,52 @@
-// ajuste-movil.js - Ocupación absoluta y pantalla de advertencia estilo minimalista
+// ajuste-movil.js - Enfoque horizontal tipo TV sin scroll y sin deformar
 (function() {
-    // 1. TU CÓDIGO ORIGINAL: Forzar pantalla completa real
-    function forzarPantallaCompletaReal() {
+    function actualizarEstadoHorizontal() {
+        const html = document.documentElement;
+        const ancho = window.innerWidth;
+        const alto = window.innerHeight;
+        const esMovil = ancho <= 960 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const esVertical = alto > ancho;
+
+        html.classList.toggle('es-movil', esMovil);
+        html.classList.toggle('es-horizontal', !esVertical);
+        html.classList.toggle('es-vertical', esVertical);
+
+        // Mantener bloqueado el scroll para conservar la sensación de pantalla/TV
+        document.documentElement.style.overflow = 'hidden';
+        if (document.body) {
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Si existe un contenedor principal tipo #tvContainer, encaja en el área visible sin deformar
         const container = document.getElementById('tvContainer');
-        if (!container) return;
+        if (container) {
+            container.style.width = ancho + 'px';
+            container.style.height = alto + 'px';
+            container.style.maxWidth = '100%';
+            container.style.maxHeight = '100%';
+        }
 
-        // Fijamos las dimensiones exactas del área gráfica visible de la ventana
-        container.style.width = window.innerWidth + 'px';
-        container.style.height = window.innerHeight + 'px';
+        // Aviso de girar a horizontal solo en teléfonos en posición vertical
+        gestionarAvisoHorizontal(esMovil && esVertical);
     }
 
-    window.addEventListener('resize', forzarPantallaCompletaReal);
-    window.addEventListener('orientationchange', () => setTimeout(forzarPantallaCompletaReal, 300));
-    
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', forzarPantallaCompletaReal);
-    } else {
-        forzarPantallaCompletaReal();
-    }
-
-
-    // 2. NUEVO COMPONENTE: Pantalla de aviso idéntica a tu referencia con el teléfono animado
-    function gestionarAvisoVertical() {
+    function gestionarAvisoHorizontal(mostrar) {
         let aviso = document.getElementById('aviso-girar-pantalla');
-        
-        // Creamos el elemento si no existe
+
         if (!aviso) {
             aviso = document.createElement('div');
             aviso.id = 'aviso-girar-pantalla';
             aviso.innerHTML = `
                 <div class="aviso-telefono-icon"></div>
                 <h2>Gira tu teléfono</h2>
-                <p>Coloca tu dispositivo en horizontal para disfrutar de la experiencia completa de televisión.</p>
+                <p>Coloca tu dispositivo en horizontal para ver la experiencia completa de TV sin scroll.</p>
             `;
-            
-            // Estilos CSS exactos basados en la imagen que compartiste
+
             const estilo = document.createElement('style');
             estilo.innerHTML = `
                 #aviso-girar-pantalla {
                     position: fixed;
-                    top: 0;
-                    left: 0;
+                    inset: 0;
                     width: 100vw;
                     height: 100vh;
                     background-color: #000000;
@@ -50,27 +56,25 @@
                     flex-direction: column;
                     justify-content: center;
                     align-items: center;
-                    padding: 30px;
+                    padding: 24px;
                     text-align: center;
                     box-sizing: border-box;
                     font-family: 'Teko', sans-serif;
                 }
-                
-                /* Diseño del teléfono estilizadamente ilustrado con CSS puro */
+
                 #aviso-girar-pantalla .aviso-telefono-icon {
                     width: 42px;
                     height: 76px;
                     background: linear-gradient(135deg, #a5f3fc, #38bdf8);
                     border: 3px solid #e0f2fe;
                     border-radius: 10px;
-                    margin-bottom: 25px;
+                    margin-bottom: 22px;
                     box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
                     position: relative;
                     animation: rotarTelefonoAnimado 3s infinite ease-in-out;
                     transform-origin: center center;
                 }
-                
-                /* Detalle de la camarita/altavoz del teléfono */
+
                 #aviso-girar-pantalla .aviso-telefono-icon::before {
                     content: '';
                     position: absolute;
@@ -87,7 +91,7 @@
                     font-family: 'Chunko', sans-serif;
                     font-size: 1.8rem;
                     color: #FFFFFF;
-                    margin-bottom: 12px;
+                    margin-bottom: 10px;
                     letter-spacing: 0.5px;
                     font-weight: normal;
                 }
@@ -100,39 +104,26 @@
                     max-width: 280px;
                 }
 
-                /* Animación continua de rotación de vertical a horizontal */
                 @keyframes rotarTelefonoAnimado {
-                    0% {
-                        transform: rotate(0deg);
-                    }
-                    35% {
-                        transform: rotate(90deg);
-                    }
-                    65% {
-                        transform: rotate(90deg);
-                    }
-                    100% {
-                        transform: rotate(360deg);
-                    }
+                    0% { transform: rotate(0deg); }
+                    35% { transform: rotate(90deg); }
+                    65% { transform: rotate(90deg); }
+                    100% { transform: rotate(360deg); }
                 }
             `;
             document.head.appendChild(estilo);
             document.body.appendChild(aviso);
         }
 
-        // Mostrar u ocultar dependiendo de si el teléfono está en vertical u horizontal
-        if (window.innerHeight > window.innerWidth) {
-            aviso.style.display = 'flex';
-        } else {
-            aviso.style.display = 'none';
-        }
+        aviso.style.display = mostrar ? 'flex' : 'none';
     }
 
-    // Escuchar eventos de cambio de orientación y tamaño
-    window.addEventListener('resize', gestionarAvisoVertical);
-    window.addEventListener('orientationchange', () => setTimeout(gestionarAvisoVertical, 300));
-    window.addEventListener('DOMContentLoaded', gestionarAvisoVertical);
-    
-    // Verificación inicial al cargar
-    setTimeout(gestionarAvisoVertical, 50);
+    window.addEventListener('resize', actualizarEstadoHorizontal);
+    window.addEventListener('orientationchange', () => setTimeout(actualizarEstadoHorizontal, 250));
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', actualizarEstadoHorizontal);
+    } else {
+        actualizarEstadoHorizontal();
+    }
 })();
