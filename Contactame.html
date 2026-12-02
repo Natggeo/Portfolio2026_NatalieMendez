@@ -166,11 +166,26 @@
     </div>
 
     <script>
+        function esDispositivoMovil() {
+            const ua = navigator.userAgent || "";
+            const porUA = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+            const porPantalla = Math.min(window.innerWidth || 0, window.innerHeight || 0) <= 600;
+            const tactil = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+            return porUA || (tactil && porPantalla);
+        }
+
         function abrirCorreoWeb(e) {
             e.preventDefault();
             const correo = "gia.rtswork@gmail.com";
+            const mailtoUrl = `mailto:${correo}`;
+
+            if (esDispositivoMovil()) {
+                window.location.href = mailtoUrl;
+                return;
+            }
+
             window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correo)}`, "_blank", "noopener,noreferrer");
-            window.location.href = `mailto:${correo}`;
+            window.location.href = mailtoUrl;
         }
     </script>
 
