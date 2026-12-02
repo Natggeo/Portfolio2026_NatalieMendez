@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    
     <link rel="stylesheet" href="estilos-pantallas.css">
 
     <!-- Efecto CRT -->
@@ -11,7 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gy Arts - Inicio</title>
-    
+
     <style>
         /* Declaración de la fuente principal */
         @font-face {
@@ -57,9 +56,25 @@
             z-index: 2;
         }
 
-        /* Botón principal de Sintonizar */
+        /* Logo discreto en la esquina superior izquierda */
+        .logo-esquina-izq {
+            position: fixed;
+            top: 24px;
+            left: 28px;
+            z-index: 3;
+            height: 92px;
+            width: auto;
+            opacity: 0.7;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+        }
+
+        /* Botón principal de Sintonizar en la esquina inferior derecha */
         .btn-sintonizar {
-            position: relative;
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
             z-index: 3;
             background-color: #F137A6;
             color: #F6FFE9;
@@ -78,25 +93,64 @@
         .btn-sintonizar:hover {
             background-color: #F2E0A4;
             color: #290087;
-            transform: scale(1.08);
+            transform: translateY(-3px) scale(1.05);
             border-color: #F137A6;
+        }
+
+        @media (max-width: 640px) {
+            .logo-esquina-izq {
+                top: 16px;
+                left: 16px;
+                height: 64px;
+            }
+
+            .btn-sintonizar {
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.6rem;
+                padding: 12px 26px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Video de fondo en bucle -->
-    <video autoplay loop muted playsinline class="video-background">
-        <source src="videos/portadafinal.mp4" type="video/mp4">
+    <!-- Video inicial: al terminar pasa a PANTALLA INICIAL P2 en bucle -->
+    <video id="videoPortada" autoplay muted playsinline class="video-background">
+        <source src="videos/PORTADA AFTER TV.mp4" type="video/mp4">
         Tu navegador no soporta el elemento de video.
     </video>
-    
+
     <div class="overlay"></div>
+
+    <!-- Logo LOGOS-04 en esquina superior izquierda al 70% de opacidad -->
+    <img src="img/LOGO/LOGOS-04.png" alt="GIA" class="logo-esquina-izq" onerror="this.style.display='none'">
 
     <!-- Botón que envía a la Guía EPG manteniendo el parámetro -->
     <a href="guiaCanales.html?desde_home=true" class="btn-sintonizar">SINTONIZAR</a>
 
-  <script src="solo-movil.js"></script>
+    <script>
+        const videoPortada = document.getElementById('videoPortada');
+        const videoLoopFinal = 'videos/PANTALLA INICIAL P2.mp4';
+
+        function reproducirVideo(el) {
+            el.load();
+            el.play().catch(err => console.log('Autoplay restringido:', err));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            reproducirVideo(videoPortada);
+        });
+
+        videoPortada.addEventListener('ended', () => {
+            videoPortada.loop = true;
+            videoPortada.innerHTML = `<source src="${videoLoopFinal}" type="video/mp4">`;
+            reproducirVideo(videoPortada);
+        });
+    </script>
+
+    <script src="solo-movil.js"></script>
+    <script src="cursor-crt.js" defer></script>
 
 </body>
 </html>

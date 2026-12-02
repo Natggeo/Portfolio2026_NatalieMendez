@@ -29,7 +29,7 @@
         }
 
         body {
-            background-color: #000; /* Fondo negro exterior para las barras proporcionales */
+            background-color: #000;
             color: #F6FFE9;
             font-family: 'Teko', sans-serif;
             font-size: 1.3rem;
@@ -41,50 +41,20 @@
             align-items: center;
         }
 
-        /* Contenedor Televisor (Dimensiones fijas base para el escalador global) */
+        /* Contenedor Televisor */
         .tv-screen-container {
             width: 1366px;
             height: 768px;
-            background-color: #CAC5E5; /* Lavanda de fondo */
-            border: 12px solid #F137A6; /* Marco Rosa */
+            background-color: #CAC5E5;
+            border: 12px solid #F137A6;
             padding: 20px;
             box-shadow: inset 0 0 50px rgba(0,0,0,0.6);
-            outline: 6px solid #F2E0A4; /* Borde Amarillo */
+            outline: 6px solid #F2E0A4;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: absolute;
             transform-origin: center center;
-        }
-
-        /* BOTÓN REGRESAR EN LA ESQUINA SUPERIOR DERECHA */
-        .btn-regresar-home {
-            position: absolute;
-            top: 25px;
-            right: 25px;
-            width: 45px;
-            height: 40px;
-            background: rgba(41, 0, 135, 0.5);
-            border: 2px solid #F2E0A4;
-            border-radius: 8px;
-            color: #F6FFE9;
-            font-size: 1.6rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-            opacity: 0.5;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 60;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .btn-regresar-home:hover {
-            opacity: 0.9 !important;
-            transform: scale(1.1);
-            background-color: #F137A6;
-            color: #F6FFE9;
         }
 
         /* Encabezado OSD Estilo Wii */
@@ -263,9 +233,6 @@
 
     <div class="tv-screen-container">
 
-        <!-- Botón Regresar al canal -->
-        <a href="guiaCanales.html" class="btn-regresar-home" title="Volver al Canal">↩</a>
-
         <!-- Encabezado OSD -->
         <header class="wii-header">
             <div class="wii-title">HDMI 1 - CANALES DE SOFTWARE</div>
@@ -280,39 +247,7 @@
             <!-- PÁGINA 1 DE CANALES (3x2) -->
             <div class="wii-grid-page" id="page1">
 
-                <!-- Krita -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/kritaLOGO.png" alt="Krita" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/kritaLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">KRITA</div>
-                </div>
-
-                <!-- Blender -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/BlenderLOGO.png" alt="Blender" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/BlenderLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">BLENDER</div>
-                </div>
-
-                <!-- ZBrush -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/ZbrushLOGO.png" alt="ZBrush" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/ZbrushLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">ZBRUSH</div>
-                </div>
-
-                <!-- Unity -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/UnityLOGO.png" alt="Unity" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/UnityLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">UNITY</div>
-                </div>
-
-                <!-- After Effects -->
+                <!-- 1. After Effects -->
                 <div class="wii-channel-card">
                     <div class="channel-logo-container">
                         <img src="img/habilidades/AfterLOGO.png" alt="After Effects" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/AfterLOGO')">
@@ -320,7 +255,7 @@
                     <div class="channel-name-overlay">AFTER EFFECTS</div>
                 </div>
 
-                <!-- Illustrator -->
+                <!-- 2. Illustrator -->
                 <div class="wii-channel-card">
                     <div class="channel-logo-container">
                         <img src="img/habilidades/IllustradorLOGO.png" alt="Illustrator" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/IllustradorLOGO')">
@@ -328,36 +263,7 @@
                     <div class="channel-name-overlay">ILLUSTRATOR</div>
                 </div>
 
-            </div>
-
-            <!-- PÁGINA 2 DE CANALES (3x2) -->
-            <div class="wii-grid-page" id="page2" style="display: none;">
-
-                <!-- Autodesk Maya -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/AutoDeskMayaLOGO.png" alt="Maya" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/AutoDeskMayaLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">MAYA</div>
-                </div>
-
-                <!-- Substance Painter -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/SubstanceLOGO.png" alt="Substance" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/SubstanceLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">SUBSTANCE</div>
-                </div>
-
-                <!-- DaVinci Resolve -->
-                <div class="wii-channel-card">
-                    <div class="channel-logo-container">
-                        <img src="img/habilidades/DavinciLOGO.png" alt="DaVinci" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/DavinciLOGO')">
-                    </div>
-                    <div class="channel-name-overlay">DAVINCI</div>
-                </div>
-
-                <!-- Premiere Pro -->
+                <!-- 3. Premiere Pro -->
                 <div class="wii-channel-card">
                     <div class="channel-logo-container">
                         <img src="img/habilidades/PremiereLOGO.png" alt="Premiere Pro" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/PremiereLOGO')">
@@ -365,7 +271,7 @@
                     <div class="channel-name-overlay">PREMIERE PRO</div>
                 </div>
 
-                <!-- Canva -->
+                <!-- 4. Canva -->
                 <div class="wii-channel-card">
                     <div class="channel-logo-container">
                         <img src="img/habilidades/CanvaLOGO.png" alt="Canva" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/CanvaLOGO')">
@@ -373,7 +279,68 @@
                     <div class="channel-name-overlay">CANVA</div>
                 </div>
 
-                <!-- VS Code -->
+                <!-- 5. DaVinci Resolve -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/DavinciLOGO.png" alt="DaVinci" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/DavinciLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">DAVINCI</div>
+                </div>
+
+                <!-- 6. Krita -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/kritaLOGO.png" alt="Krita" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/kritaLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">KRITA</div>
+                </div>
+
+            </div>
+
+            <!-- PÁGINA 2 DE CANALES (3x2) -->
+            <div class="wii-grid-page" id="page2" style="display: none;">
+
+                <!-- 7. Substance Painter -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/SubstanceLOGO.png" alt="Substance" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/SubstanceLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">SUBSTANCE</div>
+                </div>
+
+                <!-- 8. Blender -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/BlenderLOGO.png" alt="Blender" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/BlenderLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">BLENDER</div>
+                </div>
+
+                <!-- 9. Autodesk Maya -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/AutoDeskMayaLOGO.png" alt="Maya" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/AutoDeskMayaLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">MAYA</div>
+                </div>
+
+                <!-- 10. Unity -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/UnityLOGO.png" alt="Unity" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/UnityLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">UNITY</div>
+                </div>
+
+                <!-- 11. ZBrush -->
+                <div class="wii-channel-card">
+                    <div class="channel-logo-container">
+                        <img src="img/habilidades/ZbrushLOGO.png" alt="ZBrush" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/ZbrushLOGO')">
+                    </div>
+                    <div class="channel-name-overlay">ZBRUSH</div>
+                </div>
+
+                <!-- 12. VS Code -->
                 <div class="wii-channel-card">
                     <div class="channel-logo-container">
                         <img src="img/habilidades/VisualstudioCodeLOGO.png" alt="VS Code" class="channel-logo-img" onerror="probarJpg(this, 'img/habilidades/VisualstudioCodeLOGO')">
@@ -393,7 +360,6 @@
             <span style="font-family:'Chunko'; color:#F2E0A4; font-size:1.4rem;">PAGE <span id="pageNum">1</span> / 2</span>
             <div style="display: flex; gap: 10px; align-items: center;">
                 <a href="Contactame.html" class="wii-btn-round" title="Contáctame">📞</a>
-                <a href="index.html" class="wii-btn-round" title="Inicio">🏠</a>
             </div>
         </footer>
 
@@ -450,6 +416,8 @@
 
     <!-- Script global de escalado horizontal automático -->
     <script src="solo-movil.js"></script>
+
+    <script src="cursor-crt.js" defer></script>
 
 </body>
 </html>

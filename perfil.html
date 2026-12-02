@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos-pantallas.css">
+    <link rel="stylesheet" href="perfil-modal.css">
+
+    <!-- Efecto CRT -->
+    <link rel="stylesheet" href="CRT/crt-overlay.css">
+    <script src="CRT/crt-overlay.js" defer></script>
+
+    <title>Gy Arts - Perfil (Ajustes TV)</title>
+
+    <style>
+        @font-face {
+            font-family: 'Chunko';
+            src: url('fonts/Chunko Bold Demo.ttf') format('truetype');
+        }
+        @font-face {
+            font-family: 'Teko';
+            src: url('fonts/Teko-Regular.ttf') format('truetype');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #140836;
+            --accent-pink: #F137A6;
+            --accent-gold: #F2E0A4;
+            --accent-lavender: #CAC5E5;
+            --text-light: #F6FFE9;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: 'Teko', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* BARRA SUPERIOR DE PESTAÑAS */
+        .top-nav-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            padding: 12px 7px;
+            width: 100%;
+            background: rgba(20, 8, 54, 0.96);
+            border-bottom: 2px solid rgba(242, 224, 164, 0.35);
+            position: relative;
+            z-index: 20;
+        }
+
+        .nav-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Chunko', sans-serif;
+            font-size: calc(1.65rem + 10px);
+            letter-spacing: 3px;
+            padding: 16px 14px;
+            min-height: 66px;
+            border-radius: 10px;
+            background-color: #CAC5E5;
+            color: #290087;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-2px);
+            background-color: #DCD7F2;
+            color: #140836;
+            box-shadow: 0 4px 14px rgba(202, 197, 229, 0.35);
+        }
+
+        .nav-tab.active {
+            background-color: #F137A6;
+            color: #F6FFE9;
+            border: none;
+            box-shadow: 0 0 18px rgba(241, 55, 166, 0.6);
+        }
+
+        .nav-tab.active:hover {
+            background-color: #F137A6;
+            color: #F6FFE9;
+        }
+
+        /* CONTENEDOR PRINCIPAL DEL MENÚ OSD */
+        .perfil-page-shell {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 7px 34px;
+            width: 100%;
+        }
+
+        .tv-osd-window {
+            width: 100%;
+            max-width: 1160px;
+            min-height: 540px;
+            background: linear-gradient(155deg, #2D117A 0%, #1B094D 55%, #130538 100%);
+            border: 3px solid var(--accent-gold);
+            border-radius: 22px;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.8),
+                0 0 28px rgba(241, 55, 166, 0.28),
+                inset 0 2px 8px rgba(255, 255, 255, 0.14);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .tv-osd-window.cerrada {
+            display: none;
+        }
+
+        .tv-osd-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 20px;
+            background: rgba(15, 5, 42, 0.85);
+            border-bottom: 2px solid rgba(242, 224, 164, 0.35);
+        }
+
+        .tv-osd-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Chunko', sans-serif;
+            font-size: calc(1.35rem + 6px);
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+        }
+
+        .tv-osd-badge {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            background: rgba(241, 55, 166, 0.22);
+            border: 1.5px solid var(--accent-pink);
+            color: var(--text-light);
+            border-radius: 6px;
+            padding: 1px 10px;
+        }
+
+        .tv-osd-close-btn {
+            font-family: 'Chunko', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            line-height: 1;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #CAC5E5;
+            color: #290087;
+            border: 2px solid #290087;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tv-osd-close-btn:hover {
+            background: var(--accent-pink);
+            color: var(--text-light);
+            border-color: var(--accent-gold);
+            transform: scale(1.06);
+        }
+
+        .tv-osd-body {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+        }
+
+        /* COLUMNA IZQUIERDA */
+        .tv-osd-menu-list {
+            background: rgba(22, 8, 58, 0.72);
+            border-right: 2px solid rgba(202, 197, 229, 0.25);
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tv-osd-menu-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: transparent;
+            border: 2.5px solid transparent;
+            color: var(--text-light);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tv-osd-menu-item:hover {
+            background: rgba(202, 197, 229, 0.14);
+        }
+
+        .tv-osd-menu-item.active {
+            background: linear-gradient(90deg, rgba(241, 55, 166, 0.34) 0%, rgba(242, 224, 164, 0.16) 100%);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 16px rgba(242, 224, 164, 0.28);
+        }
+
+        .tv-osd-icon-circle {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            background: rgba(202, 197, 229, 0.18);
+            border: 2px solid rgba(202, 197, 229, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .tv-osd-menu-item.active .tv-osd-icon-circle {
+            background: var(--accent-pink);
+            border-color: var(--accent-gold);
+            color: var(--text-light);
+        }
+
+        .tv-osd-menu-label {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.55rem;
+            letter-spacing: 0.6px;
+            line-height: 1;
+        }
+
+        /* COLUMNA DERECHA */
+        .tv-osd-panel {
+            padding: 22px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            min-width: 0;
+            background: radial-gradient(circle at top right, rgba(241, 55, 166, 0.14), transparent 60%);
+        }
+
+        /* BLOQUE SUPERIOR CON DOS COLUMNAS: TABLA A LA IZQUIERDA Y FOTO MÁS ANCHA A LA DERECHA */
+        .tv-osd-main-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 24px;
+            align-items: center;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .tv-osd-left-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        /* ENCABEZADO "CONOCE A" + LOGO GIA APILADO */
+        .tv-osd-header-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .tv-osd-conoce-label {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.45rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            line-height: 1;
+        }
+
+        .tv-osd-logo-img {
+            height: 68px;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+        }
+
+        .tv-osd-panel-title {
+            font-family: 'Chunko', sans-serif;
+            font-size: 2.35rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            line-height: 1.05;
+        }
+
+        .tv-osd-panel-subtitle {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-lavender);
+            line-height: 1.15;
+        }
+
+        .tv-osd-bio-text {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.48rem;
+            line-height: 1.2;
+            color: var(--text-light);
+            white-space: pre-line;
+            background: rgba(16, 5, 44, 0.45);
+            border: 1px solid rgba(202, 197, 229, 0.18);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .tv-osd-rows {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid rgba(202, 197, 229, 0.25);
+            width: 100%;
+            min-width: 0;
+        }
+
+        .tv-osd-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 14px;
+            padding: 10px 4px;
+            border-bottom: 1px solid rgba(202, 197, 229, 0.22);
+            width: 100%;
+            min-width: 0;
+        }
+
+        .tv-osd-row-key {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.38rem;
+            color: var(--accent-gold);
+            min-width: 135px;
+            flex-shrink: 0;
+        }
+
+        .tv-osd-row-val {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.42rem;
+            color: var(--text-light);
+            text-align: right;
+            line-height: 1.08;
+            max-width: 340px;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        /* LISTA POR PUNTOS PARA HABILIDADES BLANDAS E IDIOMAS */
+        .tv-osd-bullets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+
+        .tv-osd-bullet-card {
+            background: rgba(16, 5, 44, 0.52);
+            border: 1px solid rgba(202, 197, 229, 0.24);
+            border-radius: 14px;
+            padding: 14px 18px;
+        }
+
+        .tv-osd-bullet-card-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            letter-spacing: 0.6px;
+        }
+
+        .tv-osd-bullet-list {
+            list-style: disc;
+            padding-left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.42rem;
+            line-height: 1.15;
+            color: var(--text-light);
+        }
+
+        /* RECUADRO DERECHO PARA FOTOGRAFÍA MÁS ANCHO */
+        .tv-osd-verde-photo-box {
+            width: 100%;
+            height: 310px;
+            border-radius: 16px;
+            border: 2px solid rgba(242, 224, 164, 0.75);
+            background: rgba(16, 5, 44, 0.85);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tv-osd-verde-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .tv-osd-photo-placeholder {
+            font-family: 'Chunko', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            color: var(--accent-lavender);
+            text-align: center;
+            line-height: 1.15;
+            padding: 12px;
+        }
+
+        /* NOTA INFERIOR */
+        .tv-osd-note-box {
+            width: 100%;
+            background: rgba(16, 5, 44, 0.72);
+            border-left: 4px solid var(--accent-pink);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.4rem;
+            line-height: 1.18;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 1024px) {
+            .top-nav-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 920px) {
+            .tv-osd-main-split {
+                grid-template-columns: 1fr;
+            }
+
+            .tv-osd-bullets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tv-osd-row-val {
+                max-width: 100%;
+            }
+
+            .tv-osd-verde-photo-box {
+                min-height: 260px;
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .tv-osd-body {
+                grid-template-columns: 1fr;
+            }
+
+            .tv-osd-menu-list {
+                flex-direction: row;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 2px solid rgba(202, 197, 229, 0.25);
+            }
+
+            .tv-osd-menu-item {
+                width: auto;
+                padding: 8px 14px;
+                white-space: nowrap;
+            }
+
+            .tv-osd-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .tv-osd-row-val {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .top-nav-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .tv-osd-panel {
+                padding: 20px 16px;
+            }
+
+            .tv-osd-panel-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN SUPERIOR -->
+    <nav class="top-nav-bar" aria-label="Secciones principales">
+        <a href="guiaCanales.html" class="nav-tab">CANALES</a>
+        <a href="perfil.html" class="nav-tab active" onclick="abrirVentanaPerfil(event)">PERFIL</a>
+        <a href="habilidades.html" class="nav-tab">HDMI (SKILLS)</a>
+        <a href="Contactame.html" class="nav-tab">CONTACTO</a>
+    </nav>
+
+    <main class="perfil-page-shell">
+        <section id="perfilVentana" class="tv-osd-window" aria-label="Menú de perfil">
+            <div class="tv-osd-topbar">
+                <div class="tv-osd-brand">
+                    <span>AJUSTES DE PERFIL · GIA</span>
+                    <span class="tv-osd-badge">GY ARTS · OSD</span>
+                </div>
+                <button type="button" class="tv-osd-close-btn" onclick="cerrarVentanaPerfil()" title="Cerrar" aria-label="Cerrar ventana de perfil">✕</button>
+            </div>
+
+            <div class="tv-osd-body">
+                <aside id="osdMenuList" class="tv-osd-menu-list" aria-label="Categorías de perfil"></aside>
+
+                <section id="osdPanelContent" class="tv-osd-panel" aria-live="polite"></section>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const perfilSecciones = [
+            {
+                id: "identidad",
+                icono: "✦",
+                menuLabel: "Identidad",
+                prefijoTitulo: "CONOCE A",
+                logoSrc: "img/LOGO/LOG_YLLW.png",
+                logoFallbacks: [
+                    "img/LOGO/LOG_YLLW.png",
+                    "img/LOGO/LOG_YLLW.jpg",
+                    "img/LOGO/LOG_YLLW.webp"
+                ],
+                titulo: "Gia / Gy Arts",
+                bio: "En el mundo de la animación y el desarrollo digital, no me limito a una sola disciplina. Desde el trazo conceptual y la estructura de un modelo 3D hasta la fluidez de un storyboard y la animación, disfruto conectando ideas con historias que impacten.\n\nMi experiencia en atención al cliente me ha enseñado a escuchar activamente, adaptarme a dinámicas exigentes y comprender las necesidades del público y del cliente final. Hablo español, inglés y un poco de japonés. Para mí, un proyecto nunca es solo un encargo; es un universo creativo con alma propia, diseñado para cobrar vida, comunicar, emocionar.",
+                foto: "img/natalie_bio.jpg",
+                filas: [
+                    { clave: "Nombre", valor: "Natalie Méndez" },
+                    { clave: "Ubicación", valor: "San Salvador, El Salvador" },
+                    { clave: "Especialidades", valor: "Animación 2D/3D, Concept art, Ilustración, Storyboard, Publicidad y Visual development." }
+                ],
+                nota: "Abierta a oportunidades creativas, colaboraciones y proyectos donde la narrativa visual sea protagonista."
+            },
+            {
+                id: "aprendizaje",
+                icono: "🎬",
+                menuLabel: "Aprendizaje",
+                titulo: "APRENDIZAJE",
+                subtitulo: "Animación Digital, Videojuegos y especialización creativa",
+                filas: [
+                    { clave: "Carrera", valor: "Animación Digital y Videojuegos — Universidad Francisco Gavidia" },
+                    { clave: "Curso online", valor: "This Is Animation — Sony Pictures Animation, Sony Pictures Imageworks & Yellowbrick (2026)" }
+                ],
+                nota: "Combino piezas técnicas y creativas buscando que cada proyecto se sienta vivo y con personalidad propia."
+            },
+            {
+                id: "habilidades-blandas",
+                icono: "🌐",
+                menuLabel: "Habilidades blandas",
+                titulo: "HABILIDADES BLANDAS",
+                subtitulo: "Competencias personales y comunicación en distintos idiomas",
+                gruposPuntos: [
+                    {
+                        encabezado: "Habilidades blandas",
+                        puntos: [
+                            "Creatividad",
+                            "Adaptabilidad",
+                            "Gestión del tiempo",
+                            "Escucha activa",
+                            "Trabajo en equipo"
+                        ]
+                    },
+                    {
+                        encabezado: "Idiomas",
+                        puntos: [
+                            "Español — Nativo",
+                            "Inglés — Intermedio",
+                            "Japonés — Básico (en práctica constante)"
+                        ]
+                    }
+                ],
+                nota: "Abierta a oportunidades creativas, colaboraciones y proyectos donde la narrativa visual sea protagonista."
+            },
+            {
+                id: "experiencia",
+                icono: "💼",
+                menuLabel: "Experiencia",
+                titulo: "EXPERIENCIA LABORAL Y VOLUNTARIADO",
+                subtitulo: "Producción animada, atención al cliente y colaboración académica",
+                filas: [
+                    { clave: "2025 · 3D", valor: "Producción de contenido animado en 3d | Hospital Pro-Familia — Organización, guiones, arte conceptual, storyboards, modelado, texturas y rigging de assets" },
+                    { clave: "2024 · Ventas", valor: "Auxiliar de ventas | Almacenes Siman S.A. de C.V. — Organización e inventariado de juguetes en temporada navideña y asistencia directa a clientes" },
+                    { clave: "2024 · Voluntariado", valor: "Voluntariado | Universidad Francisco Gavidia — Creación de contenido y publicaciones para gamesday_ufg" },
+                    { clave: "2023 · Voluntariado", valor: "Voluntariado | Universidad Francisco Gavidia — Traducción de un libro educativo sobre creación de videojuegos para estudiantes de la UFG" }
+                ],
+                nota: "Cada experiencia ha fortalecido mi organización, comunicación y capacidad para adaptarme a distintos ritmos de trabajo."
+            }
+        ];
+
+        let indicePerfilActivo = 0;
+
+        function manejarErrorLogo(imgEl) {
+            const lista = JSON.parse(imgEl.getAttribute('data-fallbacks') || '[]');
+            let idx = Number(imgEl.getAttribute('data-fb-idx') || '0') + 1;
+            if (idx < lista.length) {
+                imgEl.setAttribute('data-fb-idx', String(idx));
+                imgEl.src = lista[idx];
+            } else {
+                imgEl.style.display = 'none';
+                const fallbackTxt = imgEl.nextElementSibling;
+                if (fallbackTxt) fallbackTxt.style.display = 'block';
+            }
+        }
+
+        function renderPerfilOSD() {
+            const menuList = document.getElementById('osdMenuList');
+            const panel = document.getElementById('osdPanelContent');
+            const seccion = perfilSecciones[indicePerfilActivo];
+
+            menuList.innerHTML = perfilSecciones.map((item, idx) => `
+                <button
+                    type="button"
+                    class="tv-osd-menu-item ${idx === indicePerfilActivo ? 'active' : ''}"
+                    onclick="seleccionarSeccionPerfil(${idx})"
+                >
+                    <span class="tv-osd-icon-circle" aria-hidden="true">${item.icono}</span>
+                    <span class="tv-osd-menu-label">${item.menuLabel}</span>
+                </button>
+            `).join('');
+
+            const filasHtml = seccion.filas
+                ? `<div class="tv-osd-rows">${seccion.filas.map(f => `
+                    <div class="tv-osd-row">
+                        <span class="tv-osd-row-key">${f.clave}</span>
+                        <span class="tv-osd-row-val">${f.valor}</span>
+                    </div>
+                `).join('')}</div>`
+                : '';
+
+            const gruposPuntosHtml = seccion.gruposPuntos
+                ? `<div class="tv-osd-bullets-grid">${seccion.gruposPuntos.map(grupo => `
+                    <div class="tv-osd-bullet-card">
+                        <div class="tv-osd-bullet-card-title">${grupo.encabezado}</div>
+                        <ul class="tv-osd-bullet-list">
+                            ${grupo.puntos.map(pt => `<li>${pt}</li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('')}</div>`
+                : '';
+
+            const fallbacksAttr = JSON.stringify(seccion.logoFallbacks || [seccion.logoSrc]).replace(/"/g, '"');
+            const encabezadoHtml = seccion.prefijoTitulo
+                ? `
+                    <div class="tv-osd-header-block">
+                        <span class="tv-osd-conoce-label">${seccion.prefijoTitulo}</span>
+                        ${seccion.logoSrc ? `
+                            <img
+                                class="tv-osd-logo-img"
+                                src="${seccion.logoSrc}"
+                                alt="${seccion.titulo}"
+                                data-fallbacks="${fallbacksAttr}"
+                                data-fb-idx="0"
+                                onerror="manejarErrorLogo(this)"
+                            >
+                            <h1 class="tv-osd-panel-title" style="display:none;">${seccion.titulo}</h1>
+                        ` : `<h1 class="tv-osd-panel-title">${seccion.titulo}</h1>`}
+                        ${seccion.subtitulo ? `<p class="tv-osd-panel-subtitle">${seccion.subtitulo}</p>` : ''}
+                    </div>
+                `
+                : `
+                    <div class="tv-osd-header-block">
+                        <h1 class="tv-osd-panel-title">${seccion.titulo}</h1>
+                        ${seccion.subtitulo ? `<p class="tv-osd-panel-subtitle">${seccion.subtitulo}</p>` : ''}
+                    </div>
+                `;
+
+            const bioHtml = seccion.bio
+                ? `<p class="tv-osd-bio-text" style="font-family: 'Teko', sans-serif; font-size: 24px;">${seccion.bio}</p>`
+                : '';
+
+            if (seccion.foto) {
+                panel.innerHTML = `
+                    <div class="tv-osd-main-split">
+                        <div class="tv-osd-left-info">
+                            ${encabezadoHtml}
+                            ${filasHtml}
+                        </div>
+                        <div class="tv-osd-verde-photo-box" title="${seccion.titulo}">
+                            <img
+                                src="${seccion.foto}"
+                                alt="${seccion.titulo}"
+                                onload="const ph=this.nextElementSibling; if(ph) ph.style.display='none';"
+                                onerror="this.style.display='none'; const ph=this.nextElementSibling; if(ph) ph.style.display='flex';"
+                            >
+                            <span class="tv-osd-photo-placeholder" style="display:none;">FOTO<br>PERFIL</span>
+                        </div>
+                    </div>
+
+                    ${gruposPuntosHtml}
+                    ${bioHtml}
+                    <div class="tv-osd-note-box">${seccion.nota}</div>
+                `;
+            } else {
+                panel.innerHTML = `
+                    ${encabezadoHtml}
+                    ${filasHtml}
+                    ${gruposPuntosHtml}
+                    ${bioHtml}
+                    <div class="tv-osd-note-box">${seccion.nota}</div>
+                `;
+            }
+        }
+
+        function seleccionarSeccionPerfil(idx) {
+            indicePerfilActivo = idx;
+            renderPerfilOSD();
+        }
+
+        function cerrarVentanaPerfil() {
+            const ventana = document.getElementById('perfilVentana');
+            if (ventana) {
+                ventana.classList.add('cerrada');
+            }
+        }
+
+        function abrirVentanaPerfil(e) {
+            if (e) e.preventDefault();
+            const ventana = document.getElementById('perfilVentana');
+            if (ventana) {
+                ventana.classList.remove('cerrada');
+            }
+            renderPerfilOSD();
+        }
+
+        renderPerfilOSD();
+    </script>
+
+    <script src="solo-movil.js"></script>
+    <script src="cursor-crt.js" defer></script>
+    <script src="perfil-modal.js" defer></script>
+
+</body>
+</html>

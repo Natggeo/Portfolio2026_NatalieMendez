@@ -1,0 +1,224 @@
+.perfil-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 2, 24, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 9000;
+    pointer-events: auto !important;
+}
+
+.perfil-backdrop.abierto {
+    display: flex;
+}
+
+.perfil-modal-caja {
+    position: relative;
+    z-index: 9001;
+    pointer-events: auto !important;
+    width: 100%;
+    max-width: 1060px;
+    background: linear-gradient(155deg, #2D117A 0%, #1B094D 55%, #130538 100%);
+    border: 3px solid #F2E0A4;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #F6FFE9;
+    font-family: 'Teko', sans-serif;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+.perfil-modal-barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: rgba(15, 5, 42, 0.9);
+    border-bottom: 2px solid rgba(242, 224, 164, 0.35);
+}
+
+.perfil-modal-titulo {
+    font-family: 'Chunko', sans-serif;
+    font-size: 1.3rem;
+    color: #F2E0A4;
+}
+
+.perfil-modal-cerrar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid #290087;
+    background: #CAC5E5;
+    color: #290087;
+    font-family: 'Chunko', sans-serif;
+    cursor: pointer;
+    position: relative;
+    z-index: 9002;
+    pointer-events: auto !important;
+}
+
+.perfil-modal-cerrar:hover {
+    background: #F137A6;
+    color: #F6FFE9;
+    border-color: #F2E0A4;
+}
+
+.perfil-modal-cuerpo {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+}
+
+.perfil-modal-menu {
+    background: rgba(22, 8, 58, 0.75);
+    border-right: 2px solid rgba(202, 197, 229, 0.25);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.perfil-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background: transparent;
+    color: #F6FFE9;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+.perfil-tab-btn.activo {
+    background: rgba(241, 55, 166, 0.32);
+    border-color: #F2E0A4;
+}
+
+.perfil-modal-panel {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.perfil-grid-superior {
+    display: grid;
+    grid-template-columns: 1fr 225px;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.perfil-col-izq {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.perfil-conoce {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: #F6FFE9;
+    line-height: 1;
+}
+
+.perfil-logo-img {
+    height: 64px;
+    width: auto;
+    max-width: 230px;
+    object-fit: contain;
+    display: block;
+}
+
+.perfil-subtitulo {
+    font-family: 'Chunko', sans-serif;
+    font-size: 1.9rem;
+    color: #F2E0A4;
+    line-height: 1.1;
+}
+
+.perfil-filas {
+    border-top: 1px solid rgba(202, 197, 229, 0.25);
+}
+
+.perfil-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 4px;
+    border-bottom: 1px solid rgba(202, 197, 229, 0.22);
+    font-size: 1.4rem;
+}
+
+.perfil-clave {
+    color: #F2E0A4;
+}
+
+.perfil-valor {
+    text-align: right;
+    max-width: 260px;
+    line-height: 1.08;
+}
+
+.perfil-foto-box {
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    border-radius: 14px;
+    border: 2px solid rgba(242, 224, 164, 0.75);
+    background: rgba(16, 5, 44, 0.85);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfil-foto-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.perfil-foto-texto {
+    font-family: 'Chunko', sans-serif;
+    font-size: 1.2rem;
+    color: #CAC5E5;
+    text-align: center;
+}
+
+.perfil-nota {
+    background: rgba(16, 5, 44, 0.75);
+    border-left: 4px solid #F137A6;
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 1.38rem;
+    line-height: 1.18;
+}
+
+/* Si tu cursor tiene otro nombre de clase o ID en cursor-crt.js, agrégalo aquí */
+.crt-cursor,
+#crt-cursor,
+.custom-cursor,
+#custom-cursor {
+    z-index: 999999 !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 820px) {
+    .perfil-modal-cuerpo,
+    .perfil-grid-superior {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-foto-box {
+        min-height: 220px;
+        height: 220px;
+    }
+}
