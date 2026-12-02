@@ -1,129 +1,120 @@
-// ajuste-movil.js - Enfoque horizontal tipo TV sin scroll y sin deformar
-(function() {
-    function actualizarEstadoHorizontal() {
-        const html = document.documentElement;
-        const ancho = window.innerWidth;
-        const alto = window.innerHeight;
-        const esMovil = ancho <= 960 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        const esVertical = alto > ancho;
+(function () {
+    const STYLE_ID = "ajuste-movil-portrait-style";
+    const OVERLAY_ID = "ajuste-movil-portrait-overlay";
 
-        html.classList.toggle('es-movil', esMovil);
-        html.classList.toggle('es-horizontal', !esVertical);
-        html.classList.toggle('es-vertical', esVertical);
-
-        // Mantener bloqueado el scroll para conservar la sensación de pantalla/TV
-        document.documentElement.style.overflow = 'hidden';
-        if (document.body) {
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Si existe un contenedor principal tipo #tvContainer, encaja en el área visible sin deformar
-        const container = document.getElementById('tvContainer');
-        if (container) {
-            container.style.width = ancho + 'px';
-            container.style.height = alto + 'px';
-            container.style.maxWidth = '100%';
-            container.style.maxHeight = '100%';
-        }
-
-        // Aviso de girar a horizontal solo en teléfonos en posición vertical
-        gestionarAvisoHorizontal(esMovil && esVertical);
+    function esCelular() {
+        const ua = navigator.userAgent || "";
+        const porUA = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+        const porPantalla = Math.min(window.innerWidth || 0, window.innerHeight || 0) <= 600;
+        const tactil = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+        return porUA || (tactil && porPantalla);
     }
 
-    function gestionarAvisoHorizontal(mostrar) {
-        let aviso = document.getElementById('aviso-girar-pantalla');
-
-        if (!aviso) {
-            aviso = document.createElement('div');
-            aviso.id = 'aviso-girar-pantalla';
-            aviso.innerHTML = `
-                <div class="aviso-telefono-icon"></div>
-                <h2>Gira tu teléfono</h2>
-                <p>Coloca tu dispositivo en horizontal para ver la experiencia completa de TV sin scroll.</p>
-            `;
-
-            const estilo = document.createElement('style');
-            estilo.innerHTML = `
-                #aviso-girar-pantalla {
-                    position: fixed;
-                    inset: 0;
-                    width: 100vw;
-                    height: 100vh;
-                    background-color: #000000;
-                    color: #FFFFFF;
-                    z-index: 99999;
-                    display: none;
-                    flex-direction: column;
-                    justify-content: center;
-                    align-items: center;
-                    padding: 24px;
-                    text-align: center;
-                    box-sizing: border-box;
-                    font-family: 'Teko', sans-serif;
-                }
-
-                #aviso-girar-pantalla .aviso-telefono-icon {
-                    width: 42px;
-                    height: 76px;
-                    background: linear-gradient(135deg, #a5f3fc, #38bdf8);
-                    border: 3px solid #e0f2fe;
-                    border-radius: 10px;
-                    margin-bottom: 22px;
-                    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-                    position: relative;
-                    animation: rotarTelefonoAnimado 3s infinite ease-in-out;
-                    transform-origin: center center;
-                }
-
-                #aviso-girar-pantalla .aviso-telefono-icon::before {
-                    content: '';
-                    position: absolute;
-                    top: 6px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    width: 10px;
-                    height: 3px;
-                    background-color: #0284c7;
-                    border-radius: 2px;
-                }
-
-                #aviso-girar-pantalla h2 {
-                    font-family: 'Chunko', sans-serif;
-                    font-size: 1.8rem;
-                    color: #FFFFFF;
-                    margin-bottom: 10px;
-                    letter-spacing: 0.5px;
-                    font-weight: normal;
-                }
-
-                #aviso-girar-pantalla p {
-                    font-family: 'Teko', sans-serif;
-                    font-size: 1.25rem;
-                    line-height: 1.2;
-                    color: #A1A1AA;
-                    max-width: 280px;
-                }
-
-                @keyframes rotarTelefonoAnimado {
-                    0% { transform: rotate(0deg); }
-                    35% { transform: rotate(90deg); }
-                    65% { transform: rotate(90deg); }
-                    100% { transform: rotate(360deg); }
-                }
-            `;
-            document.head.appendChild(estilo);
-            document.body.appendChild(aviso);
+    function estaEnVertical() {
+        if (window.matchMedia) {
+            return window.matchMedia("(orientation: portrait)").matches;
         }
-
-        aviso.style.display = mostrar ? 'flex' : 'none';
+        return window.innerHeight > window.innerWidth;
     }
 
-    window.addEventListener('resize', actualizarEstadoHorizontal);
-    window.addEventListener('orientationchange', () => setTimeout(actualizarEstadoHorizontal, 250));
+    function asegurarEstilos() {
+        if (document.getElementById(STYLE_ID)) return;
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', actualizarEstadoHorizontal);
+        const style = document.createElement("style");
+        style.id = STYLE_ID;
+        style.textContent = `
+            #${OVERLAY_ID} {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483647;
+                background: #070412;
+                color: #F6FFE9;
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 24px;
+                gap: 14px;
+                font-family: 'Teko', sans-serif;
+                user-select: none;
+            }
+
+            #${OVERLAY_ID}.activo {
+                display: flex;
+            }
+
+            #${OVERLAY_ID} .rotar-icono {
+                width: 54px;
+                height: 86px;
+                border: 4px solid #F6FFE9;
+                border-radius: 12px;
+                background: linear-gradient(180deg, #8CEBFF 0%, #38B6FF 100%);
+                box-shadow: 0 0 24px rgba(140, 235, 255, 0.55);
+                animation: rotarCelularAviso 1.8s ease-in-out infinite;
+                margin-bottom: 6px;
+            }
+
+            #${OVERLAY_ID} .rotar-titulo {
+                font-family: 'Chunko', sans-serif;
+                font-size: 1.7rem;
+                letter-spacing: 2px;
+                color: #F6FFE9;
+                text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+                line-height: 1.1;
+            }
+
+            #${OVERLAY_ID} .rotar-subtitulo {
+                font-family: 'Teko', sans-serif;
+                font-size: 1.35rem;
+                line-height: 1.2;
+                max-width: 320px;
+                color: #D9D2F2;
+            }
+
+            @keyframes rotarCelularAviso {
+                0%, 100% { transform: rotate(0deg); }
+                45%, 65% { transform: rotate(-90deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function asegurarOverlay() {
+        asegurarEstilos();
+        let overlay = document.getElementById(OVERLAY_ID);
+        if (!overlay) {
+            overlay = document.createElement("div");
+            overlay.id = OVERLAY_ID;
+            overlay.setAttribute("role", "dialog");
+            overlay.setAttribute("aria-live", "polite");
+            overlay.innerHTML = `
+                <div class="rotar-icono" aria-hidden="true"></div>
+                <div class="rotar-titulo">Gira tu celular</div>
+                <div class="rotar-subtitulo">Para tener una mejor experiencia, recomendamos visualizar en computadora.</div>
+            `;
+            document.body.appendChild(overlay);
+        }
+        return overlay;
+    }
+
+    function actualizarEstado() {
+        if (!document.body) return;
+        const overlay = asegurarOverlay();
+        const mostrar = esCelular() && estaEnVertical();
+        overlay.classList.toggle("activo", mostrar);
+        document.documentElement.style.overflow = mostrar ? "hidden" : "";
+        document.body.style.overflow = mostrar ? "hidden" : "";
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", actualizarEstado);
     } else {
-        actualizarEstadoHorizontal();
+        actualizarEstado();
     }
+
+    window.addEventListener("resize", actualizarEstado);
+    window.addEventListener("orientationchange", () => {
+        setTimeout(actualizarEstado, 80);
+    });
 })();
