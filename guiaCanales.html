@@ -236,10 +236,12 @@
         }
 
         .epg-video-preview video,
-        .epg-video-preview img {
+        .epg-video-preview img,
+        .epg-video-preview iframe {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border: 0;
         }
 
         .btn-regresar-top {
@@ -346,8 +348,8 @@
                  data-canal="CH 102"
                  data-titulo='"SHOWREEL"'
                  data-desc="Donde lo mejor de cada proyecto se reúne."
-                 data-tipo="video"
-                 data-ruta="videos/ShowreelWbsite.mp4"
+                 data-tipo="vimeo"
+                 data-ruta="https://player.vimeo.com/video/1243476797?autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1"
                  data-href="canal.html">
                 <div class="epg-ch-badge">CH 102</div>
                 <div class="epg-item-content">
@@ -408,9 +410,13 @@
             <div class="epg-video-preview" id="previewMediaContainer">
                 <a href="index.html" class="btn-regresar-top" title="Volver a Inicio">↩</a>
 
-                <video id="previewVideo" autoplay loop muted playsinline>
-                    <source src="videos/ShowreelWbsite.mp4" type="video/mp4">
-                </video>
+                <iframe
+                    src="https://player.vimeo.com/video/1243476797?autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title="showreel">
+                </iframe>
             </div>
 
             <a href="canal.html" class="btn-entrar-canal" id="btnEntrarCanal">
@@ -437,7 +443,17 @@
             btnEntrar.href = href;
             btnEntrar.textContent = 'VER AHORA';
 
-            if (tipoMedia === 'video') {
+            if (tipoMedia === 'vimeo') {
+                mediaContainer.innerHTML = botonRegresar + `
+                    <iframe
+                        src="${rutaMedia}"
+                        frameborder="0"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        title="showreel">
+                    </iframe>
+                `;
+            } else if (tipoMedia === 'video') {
                 mediaContainer.innerHTML = botonRegresar + `
                     <video autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover;">
                         <source src="${rutaMedia}" type="video/mp4">
@@ -456,6 +472,7 @@
         });
     </script>
 
+    <script src="https://player.vimeo.com/api/player.js" defer></script>
     <script src="cursor-crt.js" defer></script>
     <script src="perfil-modal.js"></script>
 </body>
