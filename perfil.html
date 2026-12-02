@@ -22,7 +22,9 @@
             src: url('fonts/Teko-Regular.ttf') format('truetype');
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -40,7 +42,7 @@
             background-color: var(--bg-deep);
             color: var(--text-light);
             font-family: 'Teko', sans-serif;
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
@@ -49,7 +51,7 @@
         /* BARRA SUPERIOR DE PESTAÑAS */
         .top-nav-bar {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
             padding: 12px 7px;
             width: 100%;
@@ -105,6 +107,7 @@
             justify-content: center;
             padding: 24px 7px 34px;
             width: 100%;
+            min-width: 0;
         }
 
         .tv-osd-window {
@@ -121,6 +124,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            min-width: 0;
         }
 
         .tv-osd-window.cerrada {
@@ -187,6 +191,7 @@
             flex: 1;
             display: grid;
             grid-template-columns: 300px minmax(0, 1fr);
+            min-width: 0;
         }
 
         /* COLUMNA IZQUIERDA */
@@ -197,6 +202,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            min-width: 0;
         }
 
         .tv-osd-menu-item {
@@ -452,7 +458,7 @@
 
         @media (max-width: 1024px) {
             .top-nav-bar {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -500,6 +506,172 @@
 
             .tv-osd-row-val {
                 text-align: left;
+            }
+        }
+
+        /* ADAPTACIÓN PARA CELULAR EN HORIZONTAL SIN DEFORMACIÓN */
+        @media (max-width: 960px) and (orientation: landscape),
+               (max-height: 520px) and (orientation: landscape) {
+            .top-nav-bar {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 6px;
+                padding: 6px 7px;
+            }
+
+            .nav-tab {
+                font-size: 0.85rem;
+                letter-spacing: 0.6px;
+                min-height: 32px;
+                padding: 5px 8px;
+                border-radius: 7px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .perfil-page-shell {
+                padding: 10px 7px 14px;
+            }
+
+            .tv-osd-window {
+                min-height: 0;
+                border-radius: 14px;
+            }
+
+            .tv-osd-topbar {
+                padding: 7px 12px;
+            }
+
+            .tv-osd-brand {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+
+            .tv-osd-badge {
+                font-size: 0.8rem;
+                padding: 1px 7px;
+            }
+
+            .tv-osd-close-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+                letter-spacing: 0;
+            }
+
+            .tv-osd-body {
+                grid-template-columns: 180px minmax(0, 1fr) !important;
+            }
+
+            .tv-osd-menu-list {
+                flex-direction: column !important;
+                overflow-x: visible !important;
+                border-right: 2px solid rgba(202, 197, 229, 0.25) !important;
+                border-bottom: none !important;
+                padding: 8px 6px;
+                gap: 5px;
+            }
+
+            .tv-osd-menu-item {
+                width: 100% !important;
+                padding: 5px 8px;
+                gap: 7px;
+                white-space: normal !important;
+            }
+
+            .tv-osd-icon-circle {
+                width: 26px;
+                height: 26px;
+                min-width: 26px;
+                font-size: 0.85rem;
+            }
+
+            .tv-osd-menu-label {
+                font-size: 1rem;
+            }
+
+            .tv-osd-panel {
+                padding: 10px 12px;
+                gap: 10px;
+            }
+
+            .tv-osd-main-split {
+                grid-template-columns: minmax(0, 1fr) 135px !important;
+                gap: 12px;
+                align-items: start;
+            }
+
+            .tv-osd-conoce-label {
+                font-size: 0.95rem;
+            }
+
+            .tv-osd-logo-img {
+                height: 38px;
+                max-width: 140px;
+            }
+
+            .tv-osd-panel-title {
+                font-size: 1.3rem;
+                letter-spacing: 1px;
+            }
+
+            .tv-osd-panel-subtitle {
+                font-size: 1rem;
+            }
+
+            .tv-osd-row {
+                flex-direction: row !important;
+                gap: 8px;
+                padding: 5px 2px;
+            }
+
+            .tv-osd-row-key {
+                font-size: 0.95rem;
+                min-width: 78px;
+            }
+
+            .tv-osd-row-val {
+                font-size: 0.95rem;
+                text-align: right !important;
+                max-width: none;
+            }
+
+            .tv-osd-verde-photo-box {
+                height: 145px !important;
+                min-height: 145px !important;
+                border-radius: 10px;
+            }
+
+            .tv-osd-bio-text {
+                font-size: 1rem !important;
+                padding: 8px 10px;
+                border-radius: 8px;
+            }
+
+            .tv-osd-bullets-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 10px;
+            }
+
+            .tv-osd-bullet-card {
+                padding: 8px 10px;
+                border-radius: 9px;
+            }
+
+            .tv-osd-bullet-card-title {
+                font-size: 1.05rem;
+                margin-bottom: 4px;
+            }
+
+            .tv-osd-bullet-list {
+                font-size: 0.95rem;
+                gap: 3px;
+                padding-left: 16px;
+            }
+
+            .tv-osd-note-box {
+                font-size: 0.95rem;
+                padding: 7px 10px;
             }
         }
 
@@ -704,7 +876,7 @@
                 `;
 
             const bioHtml = seccion.bio
-                ? `<p class="tv-osd-bio-text" style="font-family: 'Teko', sans-serif; font-size: 24px;">${seccion.bio}</p>`
+                ? `<p class="tv-osd-bio-text">${seccion.bio}</p>`
                 : '';
 
             if (seccion.foto) {
@@ -764,7 +936,7 @@
         renderPerfilOSD();
     </script>
 
-    <script src="solo-movil.js"></script>
+    <script src="ajuste-movil.js"></script>
     <script src="cursor-crt.js" defer></script>
     <script src="perfil-modal.js" defer></script>
 
