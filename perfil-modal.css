@@ -20,6 +20,7 @@
     pointer-events: auto !important;
     width: 100%;
     max-width: 1060px;
+    max-height: 100%;
     background: linear-gradient(155deg, #2D117A 0%, #1B094D 55%, #130538 100%);
     border: 3px solid #F2E0A4;
     border-radius: 20px;
@@ -27,9 +28,12 @@
     color: #F6FFE9;
     font-family: 'Teko', sans-serif;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
 }
 
 .perfil-modal-barra {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -40,7 +44,8 @@
 
 .perfil-modal-titulo {
     font-family: 'Chunko', sans-serif;
-    font-size: 1.3rem;
+    font-size: calc(1.35rem + 6px);
+    letter-spacing: 3px;
     color: #F2E0A4;
 }
 
@@ -52,6 +57,7 @@
     background: #CAC5E5;
     color: #290087;
     font-family: 'Chunko', sans-serif;
+    letter-spacing: 3px;
     cursor: pointer;
     position: relative;
     z-index: 9002;
@@ -65,8 +71,10 @@
 }
 
 .perfil-modal-cuerpo {
+    flex: 1;
+    min-height: 0;
     display: grid;
-    grid-template-columns: 270px 1fr;
+    grid-template-columns: 270px minmax(0, 1fr);
 }
 
 .perfil-modal-menu {
@@ -104,13 +112,15 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    min-width: 0;
+    overflow-y: auto;
 }
 
 .perfil-grid-superior {
     display: grid;
-    grid-template-columns: 1fr 225px;
+    grid-template-columns: minmax(0, 1fr) 240px;
     gap: 20px;
-    align-items: stretch;
+    align-items: center;
 }
 
 .perfil-col-izq {
@@ -118,9 +128,11 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
+    min-width: 0;
 }
 
 .perfil-conoce {
+    font-family: 'Teko', sans-serif;
     font-size: 1.4rem;
     text-transform: uppercase;
     color: #F6FFE9;
@@ -138,6 +150,7 @@
 .perfil-subtitulo {
     font-family: 'Chunko', sans-serif;
     font-size: 1.9rem;
+    letter-spacing: 3px;
     color: #F2E0A4;
     line-height: 1.1;
 }
@@ -152,23 +165,24 @@
     gap: 12px;
     padding: 9px 4px;
     border-bottom: 1px solid rgba(202, 197, 229, 0.22);
+    font-family: 'Teko', sans-serif;
     font-size: 1.4rem;
 }
 
 .perfil-clave {
     color: #F2E0A4;
+    flex-shrink: 0;
 }
 
 .perfil-valor {
     text-align: right;
-    max-width: 260px;
+    max-width: 280px;
     line-height: 1.08;
 }
 
 .perfil-foto-box {
     width: 100%;
-    height: 100%;
-    min-height: 290px;
+    height: 270px;
     border-radius: 14px;
     border: 2px solid rgba(242, 224, 164, 0.75);
     background: rgba(16, 5, 44, 0.85);
@@ -189,8 +203,54 @@
 .perfil-foto-texto {
     font-family: 'Chunko', sans-serif;
     font-size: 1.2rem;
+    letter-spacing: 3px;
     color: #CAC5E5;
     text-align: center;
+}
+
+.perfil-grupos-puntos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.perfil-grupo-card {
+    background: rgba(16, 5, 44, 0.48);
+    border: 1px solid rgba(202, 197, 229, 0.22);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.perfil-grupo-titulo {
+    font-family: 'Teko', sans-serif;
+    color: #F2E0A4;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.perfil-grupo-lista {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.38rem;
+    line-height: 1.18;
+}
+
+.perfil-bio {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.45rem;
+    white-space: pre-line;
+    line-height: 1.22;
+    background: rgba(16, 5, 44, 0.45);
+    border: 1px solid rgba(202, 197, 229, 0.18);
+    border-radius: 12px;
+    padding: 12px 14px;
 }
 
 .perfil-nota {
@@ -198,11 +258,11 @@
     border-left: 4px solid #F137A6;
     border-radius: 8px;
     padding: 11px 15px;
+    font-family: 'Teko', sans-serif;
     font-size: 1.38rem;
     line-height: 1.18;
 }
 
-/* Si tu cursor tiene otro nombre de clase o ID en cursor-crt.js, agrégalo aquí */
 .crt-cursor,
 #crt-cursor,
 .custom-cursor,
@@ -220,5 +280,101 @@
     .perfil-foto-box {
         min-height: 220px;
         height: 220px;
+    }
+}
+
+/* ADAPTACIÓN PARA CELULAR EN HORIZONTAL SIN DEFORMACIÓN */
+@media (max-width: 960px) and (orientation: landscape),
+       (max-height: 520px) and (orientation: landscape) {
+    .perfil-backdrop {
+        padding: 8px;
+    }
+
+    .perfil-modal-caja {
+        border-radius: 14px;
+        border-width: 2px;
+    }
+
+    .perfil-modal-barra {
+        padding: 6px 12px;
+    }
+
+    .perfil-modal-titulo {
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+    }
+
+    .perfil-modal-cerrar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+        letter-spacing: 0;
+    }
+
+    .perfil-modal-cuerpo {
+        grid-template-columns: 155px minmax(0, 1fr) !important;
+    }
+
+    .perfil-modal-menu {
+        padding: 8px 6px;
+        gap: 5px;
+        border-right-width: 2px;
+    }
+
+    .perfil-tab-btn {
+        padding: 5px 8px;
+        gap: 6px;
+        font-size: 0.95rem;
+    }
+
+    .perfil-modal-panel {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .perfil-grid-superior {
+        grid-template-columns: minmax(0, 1fr) 120px !important;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .perfil-conoce {
+        font-size: 0.85rem;
+    }
+
+    .perfil-logo-img {
+        height: 34px;
+        max-width: 125px;
+    }
+
+    .perfil-subtitulo {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    .perfil-fila {
+        padding: 4px 2px;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .perfil-valor {
+        max-width: none;
+        font-size: 0.9rem;
+    }
+
+    .perfil-foto-box {
+        height: 130px !important;
+        min-height: 130px !important;
+        border-radius: 10px;
+    }
+
+    .perfil-bio,
+    .perfil-nota,
+    .perfil-grupo-card,
+    .perfil-grupo-titulo,
+    .perfil-grupo-lista {
+        font-size: 0.9rem;
+        padding: 7px 10px;
     }
 }
