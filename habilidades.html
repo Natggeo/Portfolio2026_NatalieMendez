@@ -22,7 +22,9 @@
             src: url('fonts/Teko-Regular.ttf') format('truetype');
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -34,7 +36,7 @@
             font-family: 'Teko', sans-serif;
             font-size: 1.3rem;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -59,6 +61,7 @@
 
         /* Encabezado OSD Estilo Wii */
         .wii-header {
+            flex-shrink: 0;
             background-color: #290087;
             border: 3px solid #F2E0A4;
             border-radius: 10px;
@@ -84,6 +87,7 @@
         /* Área Central donde están la parrilla y las flechas */
         .wii-main-area {
             flex: 1;
+            min-height: 0;
             position: relative;
             display: flex;
             justify-content: center;
@@ -120,11 +124,12 @@
         .wii-grid-page {
             width: 100%;
             height: 100%;
+            min-height: 0;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(2, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
             gap: 20px;
-            align-items: center;
+            align-items: stretch;
         }
 
         /* Tarjeta de Canal Wii */
@@ -132,7 +137,9 @@
             background: #ffffff;
             border: 4px solid #290087;
             border-radius: 20px;
+            width: 100%;
             height: 100%;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -195,6 +202,7 @@
 
         /* Barra Inferior Estilo Wii */
         .wii-bottom-panel {
+            flex-shrink: 0;
             background-color: #290087;
             border: 3px solid #F2E0A4;
             border-radius: 10px;
@@ -225,6 +233,98 @@
             background-color: #F137A6;
             color: #F6FFE9;
             transform: scale(1.1);
+        }
+
+        /* ADAPTACIÓN PARA CELULAR EN HORIZONTAL SIN SCROLL NI DEFORMACIÓN */
+        @media (max-width: 960px) and (orientation: landscape),
+               (max-height: 520px) and (orientation: landscape) {
+            body {
+                font-size: 1rem;
+            }
+
+            .tv-screen-container {
+                width: 100% !important;
+                height: 100dvh !important;
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                transform: none !important;
+                border-width: 4px !important;
+                outline-width: 2px !important;
+                padding: 6px 8px !important;
+                gap: 5px;
+            }
+
+            .wii-header {
+                border-width: 2px;
+                border-radius: 7px;
+                padding: 4px 12px;
+                margin-bottom: 0;
+            }
+
+            .wii-title {
+                font-size: 0.95rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .wii-time {
+                font-size: 1rem;
+                white-space: nowrap;
+            }
+
+            .wii-main-area {
+                padding: 2px 30px;
+            }
+
+            .nav-arrow {
+                width: 24px !important;
+                height: 24px !important;
+            }
+
+            .arrow-left { left: 2px; }
+            .arrow-right { right: 2px; }
+
+            .wii-grid-page {
+                gap: 6px;
+            }
+
+            .wii-channel-card {
+                border-width: 2px;
+                border-radius: 10px;
+            }
+
+            .wii-channel-card:hover {
+                transform: none;
+            }
+
+            .channel-name-overlay {
+                font-size: 0.72rem;
+                padding: 1px 4px;
+                border-top-width: 1.5px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .wii-bottom-panel {
+                border-width: 2px;
+                border-radius: 7px;
+                padding: 4px 12px;
+                height: 36px;
+            }
+
+            .wii-bottom-panel span {
+                font-size: 0.85rem !important;
+            }
+
+            .wii-btn-round {
+                width: 26px;
+                height: 26px;
+                border-width: 2px;
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
@@ -414,8 +514,8 @@
         }
     </script>
 
-    <!-- Script global de escalado horizontal automático -->
-    <script src="solo-movil.js"></script>
+    <!-- Ajuste horizontal tipo TV sin scroll -->
+    <script src="ajuste-movil.js"></script>
 
     <script src="cursor-crt.js" defer></script>
 
