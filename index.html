@@ -34,7 +34,7 @@
             align-items: center;
         }
 
-        /* Video de fondo a pantalla completa */
+        /* Fondo de videos de portada a pantalla completa */
         .video-background {
             position: absolute;
             top: 0;
@@ -43,6 +43,20 @@
             height: 100%;
             object-fit: cover;
             z-index: 1;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        .video-background iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            transform: translate(-50%, -50%);
+            border: 0;
         }
 
         /* Capa de tinte azul retro sobre el video */
@@ -54,6 +68,7 @@
             height: 100%;
             background: rgba(41, 0, 135, 0.4);
             z-index: 2;
+            pointer-events: none;
         }
 
         /* Logo discreto en la esquina superior izquierda */
@@ -116,10 +131,27 @@
 <body>
 
     <!-- Video inicial: al terminar pasa a PANTALLA INICIAL P2 en bucle -->
-    <video id="videoPortada" autoplay muted playsinline class="video-background">
-        <source src="videos/PORTADA AFTER TV.mp4" type="video/mp4">
-        Tu navegador no soporta el elemento de video.
-    </video>
+    <div id="portadaParte1Wrap" class="video-background">
+        <iframe
+            id="vimeoPortada1"
+            src="https://player.vimeo.com/video/1251947500?autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=0"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="PORTADA AFTER TV">
+        </iframe>
+    </div>
+
+    <div id="portadaParte2Wrap" class="video-background" style="display: none;">
+        <iframe
+            id="vimeoPortada2"
+            src="https://player.vimeo.com/video/1251451566?autopause=0&player_id=0&app_id=58479&autoplay=0&muted=1&loop=1"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="PANTALLA INICIAL P2">
+        </iframe>
+    </div>
 
     <div class="overlay"></div>
 
@@ -129,23 +161,31 @@
     <!-- Botón que envía a la Guía EPG manteniendo el parámetro -->
     <a href="guiaCanales.html?desde_home=true" class="btn-sintonizar">SINTONIZAR</a>
 
+    <script src="https://player.vimeo.com/api/player.js"></script>
     <script>
-        const videoPortada = document.getElementById('videoPortada');
-        const videoLoopFinal = 'videos/PANTALLA INICIAL P2.mp4';
-
-        function reproducirVideo(el) {
-            el.load();
-            el.play().catch(err => console.log('Autoplay restringido:', err));
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
-            reproducirVideo(videoPortada);
-        });
+            const wrap1 = document.getElementById('portadaParte1Wrap');
+            const wrap2 = document.getElementById('portadaParte2Wrap');
+            const iframe1 = document.getElementById('vimeoPortada1');
+            const iframe2 = document.getElementById('vimeoPortada2');
 
-        videoPortada.addEventListener('ended', () => {
-            videoPortada.loop = true;
-            videoPortada.innerHTML = `<source src="${videoLoopFinal}" type="video/mp4">`;
-            reproducirVideo(videoPortada);
+            if (!window.Vimeo || !iframe1 || !iframe2) return;
+
+            const player1 = new Vimeo.Player(iframe1);
+            const player2 = new Vimeo.Player(iframe2);
+
+            player1.setMuted(true).then(() => player1.play()).catch(() => {});
+
+            player1.on('ended', () => {
+                wrap1.style.display = 'none';
+                player1.pause().catch(() => {});
+
+                wrap2.style.display = 'block';
+                player2.setMuted(true)
+                    .then(() => player2.setLoop(true))
+                    .then(() => player2.play())
+                    .catch(() => {});
+            });
         });
     </script>
 
