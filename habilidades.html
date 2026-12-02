@@ -31,11 +31,11 @@
         }
 
         body {
-            background-color: #000;
+            background-color: #290087;
             color: #F6FFE9;
             font-family: 'Teko', sans-serif;
             font-size: 1.3rem;
-            width: 100vw;
+            width: 100%;
             height: 100dvh;
             overflow: hidden;
             display: flex;
@@ -43,20 +43,25 @@
             align-items: center;
         }
 
-        /* Contenedor Televisor */
+        /* Contenedor Televisor: pantalla completa en PC */
         .tv-screen-container {
-            width: 1366px;
-            height: 768px;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
             background-color: #CAC5E5;
             border: 12px solid #F137A6;
             padding: 20px;
             box-shadow: inset 0 0 50px rgba(0,0,0,0.6);
             outline: 6px solid #F2E0A4;
+            outline-offset: -6px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: absolute;
-            transform-origin: center center;
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            transform: none !important;
         }
 
         /* Encabezado OSD Estilo Wii */
@@ -251,6 +256,7 @@
                 transform: none !important;
                 border-width: 4px !important;
                 outline-width: 2px !important;
+                outline-offset: -2px !important;
                 padding: 6px 8px !important;
                 gap: 5px;
             }
