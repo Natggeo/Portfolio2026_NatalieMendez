@@ -24,24 +24,28 @@
             box-sizing: border-box;
         }
 
+        html,
         body {
             background-color: #000;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100dvh;
             overflow: hidden;
+        }
+
+        body {
             display: flex;
             justify-content: center;
             align-items: center;
+            position: relative;
         }
 
-        /* Fondo de videos de portada a pantalla completa */
+        /* Fondo de videos de portada a pantalla completa sin deformar */
         .video-background {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
             z-index: 1;
             background-color: #000;
             overflow: hidden;
@@ -53,8 +57,8 @@
             left: 50%;
             width: 100vw;
             height: 56.25vw;
-            min-height: 100vh;
-            min-width: 177.77vh;
+            min-height: 100dvh;
+            min-width: 177.77dvh;
             transform: translate(-50%, -50%);
             border: 0;
         }
@@ -112,18 +116,19 @@
             border-color: #F137A6;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 960px), (max-height: 520px) {
             .logo-esquina-izq {
-                top: 16px;
+                top: 14px;
                 left: 16px;
-                height: 64px;
+                height: 54px;
             }
 
             .btn-sintonizar {
-                bottom: 20px;
-                right: 20px;
-                font-size: 1.6rem;
-                padding: 12px 26px;
+                bottom: 16px;
+                right: 18px;
+                font-size: 1.45rem;
+                padding: 10px 24px;
+                border-width: 3px;
             }
         }
     </style>
@@ -189,7 +194,7 @@
         });
     </script>
 
-    <script src="solo-movil.js"></script>
+    <script src="ajuste-movil.js"></script>
     <script src="cursor-crt.js" defer></script>
 
 </body>
